@@ -105,13 +105,13 @@ class Tetris:
             self.game_over = True
 
     def clear_lines(self):
-        new_grid = []
-        for row in self.grid:
-            if 0 in row:
-                new_grid.append(row)
-            else:
-                new_grid.append([0 for _ in range(len(row))])
-        self.grid = new_grid
+        lines_cleared = 0
+        for i in range(len(self.grid) - 1, -1, -1):  # Start from bottom to top
+            if all(cell != 0 for cell in self.grid[i]):  # Check if line is full
+                lines_cleared += 1
+                del self.grid[i]  # Remove the full line
+                self.grid.insert(0, [0 for _ in range(len(self.grid))])  # Add empty row at top
+        return lines_cleared
 
     def run(self):
         while not self.game_over:
